@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un mensaje para ti</title>
+    <style>
+        /* ESTILOS GENERALES */
+        body {
+            background: linear-gradient(135deg, #fff1f2 0%, #fbcfe8 100%);
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            color: #831843;
+        }
+
+        .container {
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+            z-index: 10;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(219, 39, 119, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid #f9a8d4;
+        }
+
+        .heart-main {
+            font-size: 50px;
+            animation: beat 1.2s infinite;
+            display: inline-block;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        h1 { color: #be185d; margin-bottom: 10px; }
+        p { line-height: 1.6; font-size: 1.1rem; }
+
+        /* BOTÓN */
+        .btn-abrazo {
+            background-color: #ec4899;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(236, 72, 153, 0.4);
+        }
+
+        .btn-abrazo:hover {
+            background-color: #db2777;
+            transform: translateY(-3px);
+        }
+
+        /* SECCIÓN SORPRESA (Oculta al inicio) */
+        #surprise {
+            display: none;
+            margin-top: 25px;
+            animation: fadeIn 1.5s ease forwards;
+        }
+
+        .photo-frame {
+            width: 100%;
+            max-height: 300px;
+            border-radius: 20px;
+            border: 5px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .special-msg {
+            font-weight: bold;
+            color: #be185d;
+            font-size: 1.2rem;
+        }
+
+        /* CORAZONES FLOTANTES */
+        .heart-float {
+            position: absolute;
+            color: #f472b6;
+            pointer-events: none;
+            animation: float Up 4s linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="heart-main">💖</div>
+        <div class="card">
+            <h1>Hola niña bonita kjsd</h1>
+            <p>Sé que no la estas pasando bien en estos momentos Meli y sé que no puedo hacer mucho para arreglarlo o sanar lo que te atormenta, pero siempre estaré aquí para tí así sea para distraerte o simplemente acompañarte y sepas que no estás sola y te quiero muchísimo más grande que los obesos jugadores de lol. Recuerda lo bonito que brillas incluso cuando las cosas se ponen feas, eres realmente especial en todos los sentidos linda</p>
+            
+            <button class="btn-abrazo" id="btn" onclick="mostrarSorpresa()">Presiona para recibir un abrazo</button>
+
+            <div id="surprise">
+                <img src="cat.jpg" alt="Momento especial" class="photo-frame">
+                <p class="special-msg">Un abracito desde Ecuador para vos. Te adoro mucho Melisita✨</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function mostrarSorpresa() {
+            // Mostrar la imagen y el texto
+            document.getElementById('surprise').style.display = 'block';
+            // Ocultar el botón para que no se repita
+            document.getElementById('btn').style.display = 'none';
+
+            // Crear lluvia de corazones
+            for (let i = 0; i < 20; i++) {
+                setTimeout(crearCorazon, i * 100);
+            }
+        }
+
+        function crearCorazon() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-float');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            
+            document.body.appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, 4000);
+        }
+    </script>
+</body>
+</html>
